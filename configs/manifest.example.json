@@ -1,0 +1,21 @@
+[
+  {
+    "dataset": "pointodyssey",
+    "path": "/path/on/cluster/pointodyssey/train/SEQUENCE_NAME",
+    "split": "train",
+    "start": 0,
+    "length": 16,
+    "stride": 2,
+    "points": 256
+  },
+  {
+    "dataset": "tapvid3d",
+    "path": "/path/on/cluster/tapvid3d/boxes_22.npz",
+    "subset": "pstudio",
+    "start": 0,
+    "length": 120,
+    "stride": 1,
+    "points": 256,
+    "query_protocol": "visible_at_start"
+  }
+]

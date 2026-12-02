@@ -1,0 +1,36 @@
+model:
+  feature_dim: 384
+  hidden_dim: 256
+  heads: 4
+  blocks: 4
+  nodes: 8
+  rounds: 2
+  temperature: 0.2
+  static_threshold: 0.02
+  reliability_floor: 0.1
+  max_node_correction: 0.02
+  map_gate: true
+solver:
+  iterations: 2
+  damping: 0.01
+  pixel_sigma: 3.0
+  depth_sigma: 0.08
+  motion_sigma: 0.08
+  huber_delta: 3.0
+  arap_weight: 0.5
+  temporal_weight: 0.1
+  depth_prior_weight: 1.0
+  camera_translation_prior_weight: 2500.0
+  camera_rotation_prior_weight: 2500.0
+  map_weight: 1.0
+train:
+  steps: 10000
+  learning_rate: 0.0001
+  accumulation: 1
+  validate_every: 250
+  checkpoint_every: 250
+  warmup_steps: 200
+  max_hours: 12.0
+  seed: 7
+  window: 12
+  overlap: 8
