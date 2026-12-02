@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DynaFlowSLAM: joint camera and motion refinement for dynamic 3D scenes.">
+  <title>DynaFlowSLAM: Joint Camera and Motion Refinement</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="publication-header">
+    <div class="container">
+      <h1>DynaFlowSLAM</h1>
+      <p class="publication-subtitle">Joint Camera and Motion Refinement for Dynamic 3D Scenes</p>
+      <nav class="publication-links" aria-label="Page navigation">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#demos">Demos</a>
+        <a href="https://github.com/jagerknight10/DynaFlowSLAM">Code</a>
+        <button type="button" disabled aria-label="Paper link coming soon">Paper (coming soon)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="teaser container" id="demos" aria-label="Project demos">
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/images/robot-poster.jpg" aria-label="Input video and reconstruction of a robot scene">
+          <source src="assets/videos/robot-web.mp4" type="video/mp4">
+        </video>
+        <figcaption>Robot scene: input video (left) and reconstructed scene with tracked points (right).</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/images/footlab-poster.jpg" aria-label="Input video and reconstruction of an indoor scene with a person">
+          <source src="assets/videos/footlab-web.mp4" type="video/mp4">
+        </video>
+        <figcaption>Indoor scene: input video (left) and reconstructed scene with tracked points (right).</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="abstract">
+      <div class="text-container">
+        <h2>Abstract</h2>
+        <p>Dynamic scenes contain both camera motion and independently moving objects. Estimating the camera trajectory and the motion of scene points together requires separating these effects while maintaining geometric consistency across frames. DynaFlowSLAM combines pretrained 3D reconstruction and point tracking with a learned motion graph and bundle adjustment. Point4D provides initial camera poses, 3D point trajectories and dense scene geometry. CoTracker3 provides image tracks, and DINOv2 provides appearance features. A transformer predicts motion constraints and observation weights, which guide joint refinement of camera poses and point motion. A sparse local map carries static scene information across overlapping windows. On our PointOdyssey validation clips, the refined trajectories achieve lower visible point error than the Point4D frontend prior.</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container">
+        <h2>Method</h2>
+        <div class="text-container method-text">
+          <h3>Pretrained geometry and tracking</h3>
+          <p>Point4D estimates dense scene geometry, initial camera poses and 3D point trajectories from the input video. CoTracker3 supplies corresponding 2D image tracks, while DINOv2 provides appearance features. These pretrained models remain frozen during training. The geometry and observations form the input to the learned refinement model.</p>
+
+          <h3>Track recovery</h3>
+          <p>When a 2D track has been missing for several frames, the recovery step projects its predicted 3D position into the current image. It compares DINOv2 features at the projected location with the point's reference appearance. For candidates that pass this check, CoTracker3 makes a new tracking query. The system accepts observations that satisfy visibility, appearance and geometric checks, and retains the existing point identity.</p>
+
+          <h3>Motion graph transformer</h3>
+          <p>The transformer combines appearance, 3D positions and geometric residuals. Its four blocks alternate attention across time with attention between points in each frame. It predicts which points are static, how moving points relate to a set of motion nodes, and how reliable each observation is. The graph describes local scene motion and supplies constraints for refinement.</p>
+
+          <h3>Observation uncertainty</h3>
+          <p>A separate prediction head estimates the scale of 2D tracking error for each observation. Bundle adjustment uses this estimate to weight image reprojection residuals, giving uncertain observations less influence. During training, a robust loss supervises the predicted uncertainty using annotated point positions. This uncertainty estimate is separate from the observation reliability weight and the local-map gate.</p>
+
+          <h3>Bundle adjustment and local map</h3>
+          <p>Bundle adjustment jointly updates camera poses and local motion, then refines reference depths using observations across the window. It combines image reprojection, depth, motion and temporal constraints with a camera prior from the frontend. A sparse local map stores estimates of stationary tracked points. Visibility, static assignment, reliability and a learned map gate determine how much each observation contributes. The map supplies constraints to later overlapping windows.</p>
+
+        </div>
+        <figure class="method-figure">
+          <img src="assets/images/architecture.png" alt="Architecture overview showing the pretrained frontend, motion graph transformer, bundle adjustment and local map." loading="lazy">
+          <figcaption>Overview of the DynaFlowSLAM pipeline.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container">
+        <h2>Results</h2>
+        <div class="text-container">
+          <p>On our PointOdyssey validation clips, DynaFlowSLAM reduces visible point error by 10.5% and dynamic point error by 8.1% relative to the Point4D frontend prior.</p>
+        </div>
+        <div class="table-wrapper" role="region" aria-label="PointOdyssey results" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">Visible EPE ↓<br><span>(m)</span></th><th scope="col">Dynamic EPE ↓<br><span>(m)</span></th><th scope="col">Static EPE ↓<br><span>(m)</span></th><th scope="col">Camera ATE ↓<br><span>(m)</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Point4D (frontend prior)</th><td>0.3825</td><td>0.4564</td><td>0.3385</td><td>0.0177</td></tr>
+              <tr><th scope="row">VGGT</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+              <tr><th scope="row">Any4D</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+              <tr><th scope="row">4RC</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+              <tr><th scope="row">SpatialTrackerV2</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+              <tr class="ours"><th scope="row">DynaFlowSLAM (ours)</th><td>0.3425</td><td>0.4192</td><td>0.2981</td><td>0.0299</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Evaluation on 672 clips from 14 PointOdyssey validation sequences. EPE is measured on visible points; dynamic points move more than 5 cm. Results are averaged per sequence. Camera and point estimates use a shared first-camera alignment and one scale from input and reference depths. TBD indicates results to be filled in.</p>
+      </div>
+    </section>
+
+    <section class="section references" id="references">
+      <div class="text-container">
+        <h2>References</h2>
+        <p>This project uses <a href="https://point-4d.github.io/">Point4D</a>, <a href="https://github.com/facebookresearch/co-tracker">CoTracker3</a> and <a href="https://github.com/facebookresearch/dinov2">DINOv2</a>. The examples and evaluation use <a href="https://pointodyssey.com/">PointOdyssey</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="text-container">
+      <p>Page layout inspired by <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
