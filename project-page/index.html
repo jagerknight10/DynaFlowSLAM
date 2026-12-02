@@ -41,7 +41,7 @@
     <section class="section" id="abstract">
       <div class="text-container">
         <h2>Abstract</h2>
-        <p>Dynamic scenes contain both camera motion and independently moving objects. Estimating the camera trajectory and the motion of scene points together requires separating these effects while maintaining geometric consistency across frames. DynaFlowSLAM combines pretrained 3D reconstruction and point tracking with a learned motion graph and bundle adjustment. Point4D provides initial camera poses, 3D point trajectories and dense scene geometry. CoTracker3 provides image tracks, and DINOv2 provides appearance features. A transformer predicts motion constraints and observation weights, which guide joint refinement of camera poses and point motion. A sparse local map carries static scene information across overlapping windows. On our PointOdyssey validation clips, the refined trajectories achieve lower visible point error than the Point4D frontend prior.</p>
+        <p>Dynamic scenes contain both camera motion and independently moving objects. Estimating the camera trajectory and the motion of scene points together requires separating these effects while maintaining geometric consistency across frames. DynaFlowSLAM combines pretrained 3D reconstruction and point tracking with a learned motion graph and bundle adjustment. Point4D provides initial camera poses, 3D point trajectories and dense scene geometry. CoTracker3 provides image tracks, and DINOv2 provides appearance features. A transformer predicts motion constraints and observation weights, which guide joint refinement of camera poses and point motion. A sparse local map carries static scene information across overlapping windows. On our PointOdyssey validation clips, the refined trajectories achieve lower visible point error than Point4D.</p>
       </div>
     </section>
 
@@ -76,7 +76,7 @@
       <div class="container">
         <h2>Results</h2>
         <div class="text-container">
-          <p>On our PointOdyssey validation clips, DynaFlowSLAM reduces visible point error by 10.5% and dynamic point error by 8.1% relative to the Point4D frontend prior.</p>
+          <p>On our PointOdyssey validation clips, DynaFlowSLAM reduces visible point error by 10.5% and dynamic point error by 8.1% relative to Point4D.</p>
         </div>
         <div class="table-wrapper" role="region" aria-label="PointOdyssey results" tabindex="0">
           <table>
@@ -84,11 +84,9 @@
               <tr><th scope="col">Method</th><th scope="col">Visible EPE ↓<br><span>(m)</span></th><th scope="col">Dynamic EPE ↓<br><span>(m)</span></th><th scope="col">Static EPE ↓<br><span>(m)</span></th><th scope="col">Camera ATE ↓<br><span>(m)</span></th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Point4D (frontend prior)</th><td>0.3825</td><td>0.4564</td><td>0.3385</td><td>0.0177</td></tr>
-              <tr><th scope="row">VGGT</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-              <tr><th scope="row">Any4D</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
+              <tr><th scope="row">Point4D</th><td>0.3825</td><td>0.4564</td><td>0.3385</td><td>0.0177</td></tr>
+              <tr><th scope="row">Any4D</th><td>0.5830</td><td>0.4528</td><td>0.3615</td><td>0.0363</td></tr>
               <tr><th scope="row">4RC</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-              <tr><th scope="row">SpatialTrackerV2</th><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
               <tr class="ours"><th scope="row">DynaFlowSLAM (ours)</th><td>0.3425</td><td>0.4192</td><td>0.2981</td><td>0.0299</td></tr>
             </tbody>
           </table>
