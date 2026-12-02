@@ -6,7 +6,7 @@ Point4D supplies initial 3D geometry and camera poses, CoTracker3 supplies image
 
 ## Project page
 
-Open [project-page/index.html](project-page/index.html) to view the method, validation results and video demonstrations.
+Head to  [DynaFlowSLAM](https://jagerknight10.github.io/DynaFlowSLAM/) to view the method, validation results and video demonstrations.
 
 ## Setup
 
